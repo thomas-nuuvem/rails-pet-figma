@@ -1,0 +1,60 @@
+<section class="container mx-auto px-4 py-8">
+  <div class="text-center mb-8 bg-gradient-to-br from-rose-50 via-amber-50 to-emerald-50 rounded-2xl p-8 md:p-12">
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Encontre seu novo melhor amigo</h2>
+    <p class="text-lg text-gray-700 max-w-2xl mx-auto">
+      Plataforma centralizada de adoção de animais no Brasil.
+      Conectando animais que precisam de um lar com pessoas que querem adotar.
+    </p>
+  </div>
+
+  <div class="mb-6">
+    <div class="bg-white p-4 rounded-lg shadow-sm border" data-controller="municipalities" data-municipalities-data-value='<%= brazil_municipalities_json %>' data-municipalities-selected-value="<%= @filters[:municipality] %>">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-semibold">Filtros</h3>
+        <% if @filters.values.any?(&:present?) %>
+          <%= link_to "Limpar", root_path, class: "text-xs text-rose-500 hover:underline" %>
+        <% end %>
+      </div>
+
+      <%= form_with url: root_path, method: :get, local: true, class: "grid grid-cols-1 md:grid-cols-3 gap-3" do %>
+        <div>
+          <label class="text-sm text-gray-600 mb-1 block">Estado</label>
+          <%= select_tag :state, options_for_select([ ["Todos os estados", ""] ] + brazil_states, @filters[:state]), class: "w-full rounded-lg border-gray-200", data: { municipalities_target: "state", action: "change->municipalities#updateMunicipalities" } %>
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600 mb-1 block">Município</label>
+          <%= select_tag :municipality, options_for_select([ ["Todos os municípios", ""] ], @filters[:municipality]), class: "w-full rounded-lg border-gray-200", data: { municipalities_target: "municipality" } %>
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600 mb-1 block">Tipo de animal</label>
+          <%= select_tag :animal_type, options_for_select([ ["Todos", ""], ["Cachorro", "dog"], ["Gato", "cat"] ], @filters[:animal_type]), class: "w-full rounded-lg border-gray-200" %>
+        </div>
+
+        <div class="md:col-span-3">
+          <button class="w-full md:w-auto bg-rose-500 hover:bg-rose-600 text-white font-medium px-4 py-2 rounded-lg">Aplicar filtros</button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @animals.empty? %>
+    <div class="bg-white rounded-lg border-2 border-dashed border-gray-200 p-12 text-center">
+      <svg class="size-12 text-gray-400 mx-auto mb-4" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z" />
+      </svg>
+      <h3 class="text-xl font-semibold mb-2">Nenhum animal encontrado</h3>
+      <p class="text-gray-600 mb-4">Tente ajustar os filtros para ver mais resultados</p>
+    </div>
+  <% else %>
+    <div class="mb-4 text-sm font-medium text-gray-700 bg-rose-50 inline-block px-4 py-2 rounded-full">
+      <%= @animals.count %> <%= @animals.count == 1 ? "animal disponível" : "animais disponíveis" %>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <% @animals.each do |animal| %>
+        <%= render "animal_card", animal: animal %>
+      <% end %>
+    </div>
+  <% end %>
+</section>

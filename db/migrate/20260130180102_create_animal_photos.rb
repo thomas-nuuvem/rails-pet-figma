@@ -1,0 +1,10 @@
+class CreateAnimalPhotos < ActiveRecord::Migration[8.0]
+  def change
+    create_table :animal_photos do |t|
+      t.references :animal, null: false, foreign_key: true
+      t.string :url
+
+      t.timestamps
+    end
+  end
+end

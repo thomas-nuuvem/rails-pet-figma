@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  name: MyString
+  animal_type: MyString
+  age: MyString
+  sex: MyString
+  size: MyString
+  description: MyText
+  state: MyString
+  municipality: MyString
+  archived: false
+
+two:
+  user: two
+  name: MyString
+  animal_type: MyString
+  age: MyString
+  sex: MyString
+  size: MyString
+  description: MyText
+  state: MyString
+  municipality: MyString
+  archived: false

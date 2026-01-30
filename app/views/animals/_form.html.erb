@@ -1,0 +1,89 @@
+<%= form_with model: @animal, class: "space-y-6", data: { controller: "municipalities", municipalities_data_value: brazil_municipalities_json, municipalities_selected_value: @animal.municipality } do |f| %>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <%= f.label :name, "Nome do animal *", class: "text-sm font-medium" %>
+      <%= f.text_field :name, placeholder: "Ex: Thor", class: "w-full rounded-lg border-gray-200" %>
+    </div>
+
+    <div>
+      <%= f.label :animal_type, "Tipo *", class: "text-sm font-medium" %>
+      <%= f.select :animal_type, [["Selecione", ""], ["Cachorro", "dog"], ["Gato", "cat"]], {}, class: "w-full rounded-lg border-gray-200" %>
+    </div>
+
+    <div>
+      <%= f.label :age, "Idade *", class: "text-sm font-medium" %>
+      <%= f.text_field :age, placeholder: "Ex: 2 anos, 6 meses", class: "w-full rounded-lg border-gray-200" %>
+    </div>
+
+    <div>
+      <%= f.label :sex, "Sexo *", class: "text-sm font-medium" %>
+      <%= f.select :sex, [["Selecione", ""], ["Macho", "male"], ["Fêmea", "female"]], {}, class: "w-full rounded-lg border-gray-200" %>
+    </div>
+
+    <div>
+      <%= f.label :size, "Porte *", class: "text-sm font-medium" %>
+      <%= f.select :size, [["Selecione", ""], ["Pequeno", "P"], ["Médio", "M"], ["Grande", "G"]], {}, class: "w-full rounded-lg border-gray-200" %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :description, "Descrição *", class: "text-sm font-medium" %>
+    <%= f.text_area :description, rows: 4, placeholder: "Conte sobre o temperamento, saúde, histórico...", class: "w-full rounded-lg border-gray-200" %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <%= f.label :state, "Estado *", class: "text-sm font-medium" %>
+      <%= f.select :state, [["Selecione", ""]] + brazil_states, {}, class: "w-full rounded-lg border-gray-200", data: { municipalities_target: "state", action: "change->municipalities#updateMunicipalities" } %>
+    </div>
+
+    <div>
+      <%= f.label :municipality, "Município *", class: "text-sm font-medium" %>
+      <%= f.select :municipality, [["Selecione", ""]], {}, class: "w-full rounded-lg border-gray-200", data: { municipalities_target: "municipality" } %>
+    </div>
+  </div>
+
+  <div data-controller="photos">
+    <div class="flex items-center justify-between mb-2">
+      <div>
+        <p class="text-sm font-medium">Fotos *</p>
+        <p class="text-xs text-gray-500">Adicione links de fotos (mínimo 1)</p>
+      </div>
+      <button type="button" data-action="photos#add" class="text-rose-500 text-sm font-medium hover:underline">Adicionar foto</button>
+    </div>
+
+    <template data-photos-target="template">
+      <div class="flex items-center gap-2 mb-2" data-photo-field>
+        <input type="text" name="animal[animal_photos_attributes][NEW_RECORD][url]" placeholder="https://" class="w-full rounded-lg border-gray-200" />
+        <input type="hidden" name="animal[animal_photos_attributes][NEW_RECORD][_destroy]" value="false" data-destroy-field />
+        <button type="button" data-action="photos#remove" class="text-gray-400 hover:text-rose-500">Remover</button>
+      </div>
+    </template>
+
+    <div data-photos-target="list">
+      <%= f.fields_for :animal_photos do |photo_fields| %>
+        <div class="flex items-center gap-2 mb-2" data-photo-field>
+          <%= photo_fields.text_field :url, placeholder: "https://", class: "w-full rounded-lg border-gray-200" %>
+          <%= photo_fields.hidden_field :_destroy, value: "false", data: { destroy_field: true } %>
+          <button type="button" data-action="photos#remove" class="text-gray-400 hover:text-rose-500">Remover</button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @animal.errors.any? %>
+    <div class="border rounded-lg px-4 py-3 bg-rose-50 text-rose-800 border-rose-200">
+      <p class="font-medium mb-2">Corrija os erros abaixo:</p>
+      <ul class="list-disc list-inside text-sm">
+        <% @animal.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="flex gap-4 pt-4">
+    <%= link_to "Cancelar", my_animals_path, class: "flex-1 text-center border border-gray-200 rounded-lg px-4 py-2" %>
+    <%= f.submit(@animal.new_record? ? "Cadastrar Animal" : "Salvar alterações", class: "flex-1 bg-rose-500 hover:bg-rose-600 text-white font-medium px-4 py-2 rounded-lg") %>
+  </div>
+<% end %>

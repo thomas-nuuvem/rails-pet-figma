@@ -1,0 +1,19 @@
+<section class="min-h-screen bg-gray-50">
+  <div class="container mx-auto px-4 py-8">
+    <div class="max-w-3xl mx-auto">
+      <%= link_to my_animals_path, class: "inline-flex items-center gap-2 mb-6 text-gray-700 hover:text-rose-500" do %>
+        <svg class="size-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="m14 7-5 5 5 5" />
+        </svg>
+        Voltar para Meus Animais
+      <% end %>
+
+      <div class="bg-white rounded-lg shadow p-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Editar Animal</h1>
+        <p class="text-gray-600 mb-6">Atualize as informações do animal</p>
+
+        <%= render "form" %>
+      </div>
+    </div>
+  </div>
+</section>

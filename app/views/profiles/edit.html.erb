@@ -1,0 +1,95 @@
+<section class="min-h-screen bg-gray-50">
+  <div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto">
+      <%= link_to root_path, class: "inline-flex items-center gap-2 mb-6 text-gray-700 hover:text-rose-500" do %>
+        <svg class="size-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="m14 7-5 5 5 5" />
+        </svg>
+        Voltar
+      <% end %>
+
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex items-center gap-4 mb-6">
+          <img src="<%= @user.profile_image %>" alt="<%= @user.name %>" class="size-16 rounded-full" />
+          <div>
+            <h1 class="text-2xl font-bold text-gray-900"><%= @user.name %></h1>
+            <p class="text-gray-600"><%= @user.email %></p>
+          </div>
+        </div>
+
+        <%= form_with model: @user, url: profile_path, method: :patch, class: "space-y-6", data: { controller: "municipalities", municipalities_data_value: brazil_municipalities_json, municipalities_selected_value: @user.municipality } do |f| %>
+          <div class="space-y-4">
+            <h2 class="text-lg font-semibold">Localização</h2>
+            <div>
+              <%= f.label :state, "Estado *", class: "text-sm font-medium" %>
+              <%= f.select :state, [["Selecione seu estado", ""]] + brazil_states, {}, class: "w-full rounded-lg border-gray-200", data: { municipalities_target: "state", action: "change->municipalities#updateMunicipalities" } %>
+            </div>
+            <div>
+              <%= f.label :municipality, "Município *", class: "text-sm font-medium" %>
+              <%= f.select :municipality, [["Selecione seu município", ""]], {}, class: "w-full rounded-lg border-gray-200", data: { municipalities_target: "municipality" } %>
+            </div>
+          </div>
+
+          <div class="space-y-4" data-controller="contact-links">
+            <div>
+              <h2 class="text-lg font-semibold mb-1">Formas de contato</h2>
+              <p class="text-sm text-gray-600">Pelo menos 1 obrigatório</p>
+            </div>
+
+            <div class="border rounded-lg px-4 py-3 bg-amber-50 text-amber-800 border-amber-200 text-sm">
+              Seus dados de contato serão exibidos publicamente nos anúncios que você cadastrar.
+            </div>
+
+            <template data-contact-links-target="template">
+              <div class="flex gap-2 items-center" data-contact-field data-platform="__PLATFORM__">
+                <div class="flex-1 flex items-center gap-2 border rounded-md px-3">
+                  <span class="text-sm font-medium capitalize">__PLATFORM__</span>
+                  <input type="hidden" name="user[contact_links_attributes][NEW_RECORD][platform]" value="__PLATFORM__" />
+                  <input type="text" name="user[contact_links_attributes][NEW_RECORD][value]" placeholder="Informe seu contato" class="w-full border-0 focus:outline-none" />
+                </div>
+                <input type="hidden" name="user[contact_links_attributes][NEW_RECORD][_destroy]" value="false" data-destroy-field />
+                <button type="button" data-action="contact-links#remove" class="text-rose-500">Remover</button>
+              </div>
+            </template>
+
+            <div class="space-y-2" data-contact-links-target="list">
+              <%= f.fields_for :contact_links do |link_fields| %>
+                <div class="flex gap-2 items-center" data-contact-field data-platform="<%= link_fields.object.platform %>">
+                  <div class="flex-1 flex items-center gap-2 border rounded-md px-3">
+                    <span class="text-sm font-medium capitalize"><%= link_fields.object.platform %></span>
+                    <%= link_fields.hidden_field :platform %>
+                    <%= link_fields.text_field :value, placeholder: "Informe seu contato", class: "w-full border-0 focus:outline-none" %>
+                  </div>
+                  <%= link_fields.hidden_field :_destroy, value: "false", data: { destroy_field: true } %>
+                  <button type="button" data-action="contact-links#remove" class="text-rose-500">Remover</button>
+                </div>
+              <% end %>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-action="contact-links#add" data-contact-links-platform-param="whatsapp" class="border rounded-lg px-3 py-2 text-sm">WhatsApp</button>
+              <button type="button" data-action="contact-links#add" data-contact-links-platform-param="instagram" class="border rounded-lg px-3 py-2 text-sm">Instagram</button>
+              <button type="button" data-action="contact-links#add" data-contact-links-platform-param="facebook" class="border rounded-lg px-3 py-2 text-sm">Facebook</button>
+            </div>
+          </div>
+
+          <% if @user.errors.any? %>
+            <div class="border rounded-lg px-4 py-3 bg-rose-50 text-rose-800 border-rose-200">
+              <p class="font-medium mb-2">Corrija os erros abaixo:</p>
+              <ul class="list-disc list-inside text-sm">
+                <% @user.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="flex gap-4 pt-4">
+            <%= link_to "Cancelar", root_path, class: "flex-1 text-center border border-gray-200 rounded-lg px-4 py-2" %>
+            <%= f.submit "Salvar alterações", class: "flex-1 bg-rose-500 hover:bg-rose-600 text-white font-medium px-4 py-2 rounded-lg" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

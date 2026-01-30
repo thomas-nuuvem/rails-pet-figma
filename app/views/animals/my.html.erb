@@ -1,0 +1,66 @@
+<section class="min-h-screen bg-gray-50">
+  <div class="container mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-4">
+        <%= link_to root_path, class: "inline-flex items-center gap-2 text-gray-700 hover:text-rose-500" do %>
+          <svg class="size-4" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="m14 7-5 5 5 5" />
+          </svg>
+          Voltar
+        <% end %>
+        <h1 class="text-3xl font-bold text-gray-900">Meus Animais</h1>
+      </div>
+      <%= link_to new_animal_path, class: "inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-medium px-4 py-2 rounded-lg" do %>
+        <svg class="size-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M11 5h2v14h-2z" />
+          <path fill="currentColor" d="M5 11h14v2H5z" />
+        </svg>
+        Cadastrar Animal
+      <% end %>
+    </div>
+
+    <% if @animals.empty? %>
+      <div class="bg-white rounded-lg border p-12 text-center">
+        <p class="text-gray-500 mb-4">Você ainda não cadastrou nenhum animal</p>
+        <%= link_to "Cadastrar primeiro animal", new_animal_path, class: "inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-medium px-4 py-2 rounded-lg" %>
+      </div>
+    <% else %>
+      <div class="space-y-4">
+        <% @animals.each do |animal| %>
+          <div class="bg-white flex flex-col md:flex-row gap-4 p-4 border rounded-lg hover:shadow-md transition-shadow">
+            <div class="w-full md:w-24 h-24 flex-shrink-0 bg-gray-200 rounded-lg overflow-hidden">
+              <% if animal.animal_photos.first %>
+                <img src="<%= animal.animal_photos.first.url %>" alt="<%= animal.name %>" class="w-full h-full object-cover" />
+              <% end %>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <h3 class="font-semibold text-lg mb-1"><%= animal.name %></h3>
+              <div class="text-sm text-gray-600 space-y-1">
+                <p><%= animal_type_label(animal.animal_type) %> • <%= animal_sex_label(animal.sex) %></p>
+                <p><%= animal.age %></p>
+                <div class="flex items-center gap-1">
+                  <svg class="size-3 text-rose-500" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" />
+                  </svg>
+                  <span><%= animal.municipality %>, <%= animal.state %></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <%= link_to edit_animal_path(animal), class: "inline-flex items-center justify-center gap-2 border border-gray-200 rounded-lg px-3 py-2 text-sm" do %>
+                <svg class="size-4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="m14.06 9.02 0.92 0.92-8.02 8.02H6.04V17.04z" />
+                  <path fill="currentColor" d="M17.66 2.93a2.3 2.3 0 0 0-3.25 0L12.7 4.65l3.25 3.25 1.71-1.72a2.3 2.3 0 0 0 0-3.25z" />
+                </svg>
+                Editar
+              <% end %>
+              <%= button_to "Remover", animal_path(animal), method: :delete, form: { data: { turbo_confirm: "Tem certeza que deseja remover o anúncio?" } }, class: "inline-flex items-center justify-center gap-2 border border-rose-200 text-rose-500 rounded-lg px-3 py-2 text-sm" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@source "../../views/**/*.{erb,html}";
+@source "../../helpers/**/*.rb";
+@source "../../javascript/**/*.js";
+
+@layer base {
+	body {
+		@apply text-gray-900;
+	}
+}

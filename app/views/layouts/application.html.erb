@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Rails Pet Figma" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  </head>
+
+  <body class="min-h-screen bg-gray-50 flex flex-col">
+    <header class="bg-white border-b-2 border-rose-100 sticky top-0 z-50 shadow-sm">
+      <div class="container mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <%= link_to root_path, class: "flex items-center gap-2 hover:opacity-80 transition-opacity group" do %>
+            <div class="bg-gradient-to-br from-rose-500 to-rose-400 p-1.5 rounded-xl group-hover:scale-105 transition-transform">
+              <svg class="size-6 text-white fill-white" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-rose-500 to-rose-400 bg-clip-text text-transparent">AdotaBR</h1>
+          <% end %>
+
+          <div class="flex items-center gap-3">
+            <% if current_user %>
+              <%= link_to "Cadastrar Animal", new_animal_path, class: "hidden md:inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-medium px-4 py-2 rounded-lg" %>
+              <%= link_to new_animal_path, class: "md:hidden inline-flex items-center justify-center bg-rose-500 hover:bg-rose-600 text-white size-10 rounded-lg" do %>
+                <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M11 5h2v14h-2z" />
+                  <path fill="currentColor" d="M5 11h14v2H5z" />
+                </svg>
+              <% end %>
+
+              <details class="relative">
+                <summary class="list-none cursor-pointer inline-flex items-center gap-2 hover:bg-rose-50 px-3 py-2 rounded-lg">
+                  <img src="<%= current_user.profile_image %>" alt="<%= current_user.name %>" class="size-8 rounded-full ring-2 ring-rose-100" />
+                  <span class="hidden md:inline"><%= current_user.name %></span>
+                </summary>
+                <div class="absolute right-0 mt-2 w-56 bg-white border rounded-lg shadow-lg p-2">
+                  <%= link_to "Meu Perfil", edit_profile_path, class: "block px-3 py-2 rounded-md hover:bg-gray-50" %>
+                  <%= link_to "Meus Animais", my_animals_path, class: "block px-3 py-2 rounded-md hover:bg-gray-50" %>
+                  <div class="my-2 border-t"></div>
+                  <%= button_to "Sair", session_path, method: :delete, class: "w-full text-left px-3 py-2 rounded-md hover:bg-gray-50" %>
+                </div>
+              </details>
+            <% else %>
+              <%= link_to "Entrar", login_path, class: "inline-flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white font-medium px-4 py-2 rounded-lg" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <% if flash.any? %>
+        <div class="container mx-auto px-4 mt-4 space-y-2">
+          <% flash.each do |type, message| %>
+            <% if type.to_s == "notice" %>
+              <div class="border rounded-lg px-4 py-3 bg-green-50 text-green-800 border-green-200">
+                <%= message %>
+              </div>
+            <% else %>
+              <div class="border rounded-lg px-4 py-3 bg-rose-50 text-rose-800 border-rose-200">
+                <%= message %>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <footer class="bg-white border-t-2 border-rose-100 mt-16 py-8">
+      <div class="container mx-auto px-4 text-center">
+        <p class="mb-2 font-medium text-gray-800">AdotaBR - Plataforma de adoção responsável</p>
+        <p class="text-sm text-gray-600">Promovendo a adoção consciente de animais em todo o Brasil</p>
+      </div>
+    </footer>
+  </body>
+</html>

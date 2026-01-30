@@ -1,0 +1,25 @@
+databases: []
+
+services:
+  - type: web
+    name: adote-br
+    runtime: ruby
+    plan: free
+    buildCommand: |
+      bundle install &&
+      yarn install &&
+      bundle exec rails assets:precompile &&
+      bundle exec rails db:migrate &&
+      bundle exec rails db:seed
+    startCommand: bundle exec rails server -b 0.0.0.0 -p $PORT
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "true"
+      - key: RAILS_LOG_TO_STDOUT
+        value: "true"
